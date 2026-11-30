@@ -1,5 +1,23 @@
 # CHANGELOG - Sistema de Transcrição com Diarização
 
+## 28/11/2026 — Corrigido o MP3 que derrubava a extração de áudio (bug de 19/11)
+
+### OBJETIVO
+Corrigir o defeito registrado em 19/11, pré-requisito do levantamento do podcast-biografias (`~/Experimentos/podcast-biografias`), que vai transcrever entrevistas baixadas de podcast.
+
+### TESTE ANTES DO CÓDIGO
+Reproduzido com um MP3 de 3 segundos gerado pelo ffmpeg, com uma tag ID3 v2.3 TXXX que declara UTF-8 e traz os bytes 0xE9, 0xFF e 0xFE. Com `text=True` puro, `subprocess.run` quebrou com o mesmo `UnicodeDecodeError` de 19/11. Com `errors="replace"`, a conversão terminou com código 0. Os arquivos de teste ficaram em `_trabalho/saidas/`.
+
+### SOLUÇÃO
+`errors="replace"` nas seis chamadas `subprocess.run(..., text=True)` de `transcribe_complete.py` (linhas 61, 90, 126, 142, 275 e 313) e no `subprocess.Popen` de `transcribe_wrapper.py` (linha 166), que lê a saída do script principal no app. Um byte inválido nos metadados vira o caractere de substituição no log, e a execução segue. Backup do script anterior em `_trabalho/transcribe_complete.py.antes-errors-replace`. `_trabalho/` entrou no `.gitignore`.
+
+### RESULTADOS
+O fluxo inteiro (`transcribe_complete.py --speakers 1`) rodou no MP3 de teste até o fim, com 1 segmento e 1 falante. Na mesma noite e na tarde de 28/11, a correção passou por cinco MP3 reais de podcast (Spreaker, Substack, Omny e um áudio extraído do YouTube, com ID3 v2.3 e v2.4), todos transcritos até o fim. Commit autorizado por Danilo em 30/11/2026.
+
+### LIÇÃO
+A correção proposta em 19/11 estava certa. Ela esperou nove dias por falta de uma sessão nesta pasta, e o contorno manual cobriu o intervalo.
+
+
 ## 19/11/2026 — MP3 de podcast derruba a extração de áudio (bug aberto, sem correção)
 
 ### PROBLEMA

@@ -58,7 +58,7 @@ def get_audio_streams(video_path):
         str(video_path)
     ]
 
-    result = subprocess.run(cmd, capture_output=True, text=True)
+    result = subprocess.run(cmd, capture_output=True, text=True, errors="replace")
     if result.returncode != 0:
         return []
 
@@ -87,7 +87,7 @@ def get_video_duration(video_path):
         '-of', 'default=noprint_wrappers=1:nokey=1',
         str(video_path)
     ]
-    result = subprocess.run(cmd, capture_output=True, text=True)
+    result = subprocess.run(cmd, capture_output=True, text=True, errors="replace")
     if result.returncode == 0:
         try:
             return float(result.stdout.strip())
@@ -123,7 +123,7 @@ def test_stream_content(video_path, stream_index, whisper_model_path, test_durat
             '-ar', '16000', '-ac', '1', '-acodec', 'pcm_s16le',
             '-y', tmp_wav
         ]
-        result = subprocess.run(cmd, capture_output=True, text=True)
+        result = subprocess.run(cmd, capture_output=True, text=True, errors="replace")
         if result.returncode != 0:
             return {'silence_count': 999, 'total_count': 0}
 
@@ -139,7 +139,7 @@ def test_stream_content(video_path, stream_index, whisper_model_path, test_durat
             '-osrt',
             '-of', tmp_srt_base
         ]
-        result = subprocess.run(cmd, capture_output=True, text=True, timeout=120)
+        result = subprocess.run(cmd, capture_output=True, text=True, errors="replace", timeout=120)
 
         # Analisar resultado - contar quantidade de conteúdo real
         srt_file = f"{tmp_srt_base}.srt"
@@ -272,7 +272,7 @@ def extract_audio(video_path, output_wav, whisper_model_path=None):
         ]
         print(f"   🔀 Mixando streams com: {filter_complex}")
 
-    result = subprocess.run(cmd, capture_output=True, text=True)
+    result = subprocess.run(cmd, capture_output=True, text=True, errors="replace")
     if result.returncode != 0:
         print(f"   ❌ Erro ao extrair áudio: {result.stderr}")
         return False
@@ -310,7 +310,7 @@ def transcribe_with_whisper(audio_path, model_name='medium', language='auto'):
     ]
 
     start_time = time.time()
-    result = subprocess.run(cmd, capture_output=True, text=True)
+    result = subprocess.run(cmd, capture_output=True, text=True, errors="replace")
     elapsed = time.time() - start_time
 
     if result.returncode != 0:

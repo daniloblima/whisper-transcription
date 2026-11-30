@@ -51,3 +51,4 @@ glossario.local.json
 # So o exemplo e versionado, e serve de formato para quem instalar.
 dicionarios/*
 !dicionarios/exemplo/
+_trabalho/
