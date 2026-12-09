@@ -2471,3 +2471,4 @@ Arquivo TXT final
 **ÚLTIMA ATUALIZAÇÃO**: 2 de dezembro de 2025
 **AUTOR**: Claude Code + Danilo Lima
 **STATUS**: ✅ Sistema em produção, funcionando corretamente
+- 03/12/2026: entraram na raiz `segunda_escuta.py` e `reatribuir_falantes.py`, vindos da pasta H3 (correção da transcrição do workshop do Priestley, 23/11/2026), porque servem a qualquer transcrição: segunda escuta dos trechos duvidosos e reatribuição de falantes.
