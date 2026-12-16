@@ -1,5 +1,13 @@
 # CHANGELOG - Sistema de Transcrição com Diarização
 
+## 16/12/2026 — O aplicador passa a reconhecer o formato do Granola
+
+### PROBLEMA
+No teste de arrumação do livro método (`OneDrive-Pessoal/Pessoal/Livro método/`), duas transcrições copiadas do Granola pelo MCP passaram pelo `aplicar_correcoes.py` com zero carimbos e zero falantes contados antes e depois. O Granola abre cada linha com `[16:22:37] Microphone:`, sem crase e sem negrito, e nenhuma das expressões reconhecia isso. A trava de invariantes ficou cega; só a contagem de palavras protegeu as duas corridas.
+
+### SOLUÇÃO
+`RE_CARIMBO` aceita também o carimbo sem crase, e `RE_FALANTE` aceita `Microphone:`, `System audio:` e `Speaker X:`. O `SEP` aceita o falante depois do carimbo, que é a ordem do Granola. Testado na transcrição da Dirac de 13/03: 836 carimbos e 836 falantes contados; o formato do TranscribeVideo continua reconhecido. Pendente, não mexido: o `varrer_suspeitas.py` grava o relatório ao lado da transcrição quando roda sobre um arquivo; sobre pasta, com `--saida`, não deixa nada solto.
+
 ## 28/11/2026 — Corrigido o MP3 que derrubava a extração de áudio (bug de 19/11)
 
 ### OBJETIVO

@@ -40,8 +40,14 @@ from pathlib import Path
 
 # ---------------------------------------------------------------- estruturas
 
-RE_CARIMBO = r"`\[\d+:\d\d:\d\d\]`"
-RE_FALANTE = r"\*\*[A-Z][A-Z_0-9]*\*\*"
+# Dois formatos de carimbo e de falante. O do TranscribeVideo vem entre crases,
+# `[0:12:34]`, com o falante em negrito, **SPEAKER_00**. O do Granola, copiado
+# pelo MCP, abre a linha com o carimbo sem crase e a fonte de áudio no lugar do
+# falante: "[16:22:37] Microphone:". Sem o segundo, a contagem dava zero antes e
+# depois e a trava não protegia nada. Achado em 16/12/2026, no teste do livro
+# método com duas transcrições do Granola.
+RE_CARIMBO = r"(?:`\[\d+:\d\d:\d\d\]`|(?<!`)\[\d+:\d\d:\d\d\](?!`))"
+RE_FALANTE = r"(?:\*\*[A-Z][A-Z_0-9]*\*\*|\b(?:Microphone|System audio|Speaker [A-Z0-9]+):)"
 # Export de ferramenta de notas de reunião não traz carimbo nem marcador em
 # negrito: o falante vem como "Nome:" abrindo a linha. Sem reconhecer isto, a
 # contagem de invariantes dava zero antes e zero depois e informava que nada se
@@ -50,7 +56,7 @@ RE_FALANTE = r"\*\*[A-Z][A-Z_0-9]*\*\*"
 RE_FALANTE_LINHA = r"(?m)^[A-ZÁÉÍÓÚÂÊÔÃÕÇ][^\n:]{0,40}:(?=\s)"
 # O que pode aparecer entre duas palavras de uma mesma expressão falada:
 # espaço, quebra de linha, marcador de falante e carimbo de tempo.
-SEP = rf"(\s+(?:{RE_FALANTE}\s+)?(?:{RE_CARIMBO}\s*)?)"
+SEP = rf"(\s+(?:{RE_FALANTE}\s+)?(?:{RE_CARIMBO}\s*)?(?:{RE_FALANTE}\s*)?)"
 
 ORIGENS = {"glossario", "dicionario", "contexto", "anexo", "externa", "forma", "usuario"}
 
